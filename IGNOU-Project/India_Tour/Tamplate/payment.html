@@ -1,0 +1,61 @@
+{% load static%}
+<!-- <link rel="stylesheet" href="{% static 'css/about.css'%}"> -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="{% static 'css/forget.css'%}">
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.2/css/all.css">
+<div class="container p-0">
+    <div class="card px-4">
+        <p class="h8 py-3">Payment Details</p>
+        <div class="row gx-3">
+            <div class="col-12">
+                <div class="d-flex flex-column">
+                    <p class="text mb-1">Person Name</p>
+                    <input class="form-control mb-3" type="text" placeholder="Name" value="{{request.session.uname}}" readonly>
+                </div>
+            </div>
+            <!-- <div class="col-12">
+                <div class="d-flex flex-column">
+                    <p class="text mb-1">Card Number</p>
+                    <input class="form-control mb-3" type="text" placeholder="1234 5678 435678" readonly>
+                </div>
+            </div> -->
+            <!-- <div class="col-6">
+                <div class="d-flex flex-column">
+                    <p class="text mb-1">Expiry</p>
+                    <input class="form-control mb-3" type="text" placeholder="09/2028" readonly>
+                </div>
+            </div> -->
+            <!-- <div class="col-6">
+                <div class="d-flex flex-column">
+                    <p class="text mb-1">CVV/CVC</p>
+                    <input class="form-control mb-3 pt-2 " type="password" placeholder="***" readonly>
+                </div>
+            </div> -->
+            <div class="col-12">
+                <div class="mb-3">
+                    <form action="" method="post">
+                        {% csrf_token %}  
+                        <button class="btn  save-btn" style="border: 1px solid  rgba(0, 0, 0, 0.5);">
+                            Pay &#8377;{{request.session.amount}}
+                            <br>
+                            <img src="{% static 'back_B5uhlHH.jpg'%}" alt="" width="60px" height="20px">
+                          </button>
+                </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    btn=document.querySelector(".save-btn")
+    btn.onclick=function() {
+      this.innerHTML="<div class='loader'></div>&nbsp;<span style='color:black;'>Processing....</span>"
+      this.style="background-color:#f1f5f4; pointer-events:none"
+      setTimeout(()=>{
+        this.innerHTML="<span style='color:green;'>Package Booked &#10004;</span>"
+  
+      },4000);
+    }
+  </script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
